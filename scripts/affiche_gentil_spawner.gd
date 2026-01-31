@@ -10,7 +10,7 @@ var player_range = 100
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	child_gentil_affiche_placholder = get_child(0)
+	child_gentil_affiche_placholder = get_node("/root/main/player_layer/affiche_placeholder")
 	player_node = get_node("/root/main/player_layer/player")
 
 
@@ -21,7 +21,7 @@ func _process(delta: float) -> void:
 	u = u.limit_length(player_range)
 	
 	child_gentil_affiche_placholder.position = player_node.position + u
-	placeholder_rotation = sin(Engine.get_frames_drawn() * delta * 2.0) * placeholder_rotation_range
+	placeholder_rotation = sin(Engine.get_frames_drawn() * delta * 5.0) * placeholder_rotation_range
 	child_gentil_affiche_placholder.rotation = placeholder_rotation
 	
 	if Input.is_action_just_pressed("ui_left_click"):

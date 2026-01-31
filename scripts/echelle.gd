@@ -16,5 +16,5 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	position.x = player_node.position.x
-	
+	rotation = -player_node.velocity.x / player_node.speed * 0.5
 	pass

@@ -13,7 +13,6 @@ func _process(delta: float) -> void:
 
 
 func _on_affiche_mechant_timer_timeout() -> void:
-	
 	print(get_parent().current_z_index_posters)
 	
 	print("spwan bad poster")
