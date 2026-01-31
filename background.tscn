@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://cycgveaep4fri"]
+
+[ext_resource type="Texture2D" uid="uid://yxnsir5ekxt2" path="res://images/macron_lunette.webp" id="1_oabld"]
+
+[node name="background" type="Sprite2D"]
+position = Vector2(557, 360)
+scale = Vector2(1.3296188, 1.2851137)
+texture = ExtResource("1_oabld")

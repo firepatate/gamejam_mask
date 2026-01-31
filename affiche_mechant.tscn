@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://cdqtxkfesnwnd"]
+
+[ext_resource type="Script" uid="uid://b8cxhpf1tvov0" path="res://scripts/affiche_mechant/affiche_mechant.gd" id="1_y7ju4"]
+[ext_resource type="Script" uid="uid://b5fomcmg8j65" path="res://scripts/affiche_mechant/area_2d.gd" id="2_124ok"]
+[ext_resource type="Texture2D" uid="uid://dpyqh8bfqrdc1" path="res://images/affiche_mechant.jpg" id="2_y7ju4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_124ok"]
+size = Vector2(1, 1)
+
+[node name="affiche_mechant" type="Node2D"]
+script = ExtResource("1_y7ju4")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_y7ju4")
+
+[node name="Area2D" type="Area2D" parent="."]
+script = ExtResource("2_124ok")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_124ok")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

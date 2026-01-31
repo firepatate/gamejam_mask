@@ -1,0 +1,60 @@
+[gd_scene load_steps=10 format=3 uid="uid://ds8cyky7erlpb"]
+
+[ext_resource type="Script" uid="uid://cp441rxnmi56d" path="res://scripts/player.gd" id="1_1jxqw"]
+[ext_resource type="Texture2D" uid="uid://bqglpu7bsdoe6" path="res://images/dodge_the_creeps_2d_assets/art/playerGrey_walk1.png" id="1_2hs0m"]
+[ext_resource type="Texture2D" uid="uid://clbirnov1q7cj" path="res://images/dodge_the_creeps_2d_assets/art/playerGrey_walk2.png" id="2_1jxqw"]
+[ext_resource type="Texture2D" uid="uid://c2qw6ljii4qke" path="res://images/dodge_the_creeps_2d_assets/art/enemyWalkingleft_1.png" id="3_dw050"]
+[ext_resource type="Texture2D" uid="uid://cckdc0gkh8di0" path="res://images/dodge_the_creeps_2d_assets/art/enemyWalkingleft_2.png" id="4_b26j0"]
+[ext_resource type="Texture2D" uid="uid://csjjjan2h261p" path="res://images/dodge_the_creeps_2d_assets/art/playerGrey_up1.png" id="5_n7ghd"]
+[ext_resource type="Texture2D" uid="uid://bh2ab3aqwe0mc" path="res://images/dodge_the_creeps_2d_assets/art/playerGrey_up2.png" id="6_nvl01"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ivps1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_2hs0m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_1jxqw")
+}],
+"loop": true,
+"name": &"walk droite",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_dw050")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_b26j0")
+}],
+"loop": true,
+"name": &"walk gauche",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_n7ghd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_nvl01")
+}],
+"loop": true,
+"name": &"échelle",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1jxqw"]
+radius = 27.0
+height = 70.0
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_1jxqw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_ivps1")
+animation = &"walk gauche"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_1jxqw")

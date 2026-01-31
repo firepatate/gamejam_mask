@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://tf1h8fpdgn4p"]
+
+[ext_resource type="Script" uid="uid://d0sjbq6aryefo" path="res://scripts/echelle.gd" id="1_w0jj5"]
+[ext_resource type="Texture2D" uid="uid://bokikoe2y5647" path="res://images/dodge_the_creeps_2d_assets/art/ladder1.png" id="2_g1e4d"]
+[ext_resource type="PackedScene" uid="uid://ds8cyky7erlpb" path="res://player.tscn" id="3_3op3c"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4n1gf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_g1e4d")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="player+echelle" type="Node2D"]
+
+[node name="echelle" type="Node2D" parent="."]
+script = ExtResource("1_w0jj5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="echelle"]
+position = Vector2(0, -110)
+sprite_frames = SubResource("SpriteFrames_4n1gf")
+
+[node name="Player" parent="." instance=ExtResource("3_3op3c")]

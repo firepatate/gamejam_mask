@@ -1,0 +1,65 @@
+[gd_scene load_steps=5 format=3 uid="uid://denus4brcb4p7"]
+
+[ext_resource type="Texture2D" uid="uid://t2cyaxjsxoqv" path="res://images/dodge_the_creeps_2d_assets/art/fond gamejam (1).png" id="1_bj1uy"]
+[ext_resource type="Script" uid="uid://hu8ntd7jc84l" path="res://scripts/menu_principal.gd" id="1_gmcsc"]
+
+[sub_resource type="SystemFont" id="SystemFont_bj1uy"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_gmcsc"]
+font = SubResource("SystemFont_bj1uy")
+font_size = 34
+font_color = Color(0, 0, 0, 1)
+outline_color = Color(0.06469653, 0.06469653, 0.06469653, 1)
+shadow_size = 15
+
+[node name="MenuPrincipal" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gmcsc")
+
+[node name="background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -3.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_bj1uy")
+expand_mode = 1
+
+[node name="Titre" type="Label" parent="."]
+layout_mode = 0
+offset_left = 485.0
+offset_top = 123.0
+offset_right = 655.0
+offset_bottom = 220.0
+text = "CHAIS PAS
+"
+label_settings = SubResource("LabelSettings_gmcsc")
+
+[node name="start_button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 425.0
+offset_top = 194.0
+offset_right = 698.0
+offset_bottom = 283.0
+text = "PLAY"
+
+[node name="quit_button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 423.0
+offset_top = 322.0
+offset_right = 696.0
+offset_bottom = 411.0
+text = "QUIT"
+
+[connection signal="pressed" from="start_button" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="quit_button" to="." method="_on_quit_button_pressed"]

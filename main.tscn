@@ -1,0 +1,26 @@
+[gd_scene load_steps=6 format=3 uid="uid://cxra7gqlyxu7y"]
+
+[ext_resource type="PackedScene" uid="uid://cwwko4mggcsbl" path="res://panneau_affichage.tscn" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://cycgveaep4fri" path="res://background.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://ds8cyky7erlpb" path="res://player.tscn" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://bdj2cq61k7g5m" path="res://echelle.tscn" id="3_lquwl"]
+[ext_resource type="Texture2D" uid="uid://uilyn1l2emqm" path="res://images/background_metro.png" id="4_1bvp3"]
+
+[node name="main" type="Node2D"]
+
+[node name="panneau_layer" parent="." instance=ExtResource("1_h2yge")]
+
+[node name="player_layer" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="echelle" parent="player_layer" instance=ExtResource("3_lquwl")]
+
+[node name="player" parent="player_layer" instance=ExtResource("2_1bvp3")]
+
+[node name="background_layer" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="background" parent="background_layer" instance=ExtResource("1_ig7tw")]
+position = Vector2(541.49994, 358.99997)
+scale = Vector2(0.6016666, 0.99722224)
+texture = ExtResource("4_1bvp3")

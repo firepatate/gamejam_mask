@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://bdj2cq61k7g5m"]
+
+[ext_resource type="Script" uid="uid://d0sjbq6aryefo" path="res://scripts/echelle.gd" id="1_hpf5w"]
+[ext_resource type="Texture2D" uid="uid://bokikoe2y5647" path="res://images/dodge_the_creeps_2d_assets/art/ladder1.png" id="1_lshit"]
+
+[node name="echelle" type="Node2D"]
+script = ExtResource("1_hpf5w")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -192)
+scale = Vector2(1, 1.5600003)
+texture = ExtResource("1_lshit")

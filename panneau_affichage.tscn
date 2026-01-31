@@ -1,0 +1,35 @@
+[gd_scene load_steps=8 format=3 uid="uid://cwwko4mggcsbl"]
+
+[ext_resource type="Script" uid="uid://cjn32w7cires7" path="res://scripts/main.gd" id="1_oi8ab"]
+[ext_resource type="Script" uid="uid://1ac4spjfib6t" path="res://scripts/affiche_mechant_spawner.gd" id="3_0hk0q"]
+[ext_resource type="PackedScene" uid="uid://cdqtxkfesnwnd" path="res://affiche_mechant.tscn" id="4_ao54t"]
+[ext_resource type="Script" uid="uid://bs6w657o33ukm" path="res://scripts/affiche_gentil_spawner.gd" id="5_44u0b"]
+[ext_resource type="PackedScene" uid="uid://bbdpdrulp68jp" path="res://affiche_gentil.tscn" id="6_p107j"]
+[ext_resource type="Texture2D" uid="uid://bi53yyemfb22c" path="res://images/icon.svg" id="7_6hkua"]
+[ext_resource type="Script" uid="uid://bersea52ywp02" path="res://scripts/affiches.gd" id="8_sjiyf"]
+
+[node name="panneau" type="CanvasLayer"]
+script = ExtResource("1_oi8ab")
+
+[node name="affiche_mechant_spawner" type="Node2D" parent="."]
+script = ExtResource("3_0hk0q")
+bad_poster = ExtResource("4_ao54t")
+
+[node name="affiche_mechant_timer" type="Timer" parent="affiche_mechant_spawner"]
+autostart = true
+
+[node name="affiche_gentil_spawner" type="Node2D" parent="."]
+script = ExtResource("5_44u0b")
+good_poster = ExtResource("6_p107j")
+
+[node name="Sprite2D" type="Sprite2D" parent="affiche_gentil_spawner"]
+modulate = Color(1, 1, 1, 0.5019608)
+z_index = 2
+scale = Vector2(0.5982959, 0.90888083)
+texture = ExtResource("7_6hkua")
+
+[node name="affiches" type="Node2D" parent="."]
+scale = Vector2(1.0088462, 0.91748524)
+script = ExtResource("8_sjiyf")
+
+[connection signal="timeout" from="affiche_mechant_spawner/affiche_mechant_timer" to="affiche_mechant_spawner" method="_on_affiche_mechant_timer_timeout"]
